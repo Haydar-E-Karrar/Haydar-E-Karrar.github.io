@@ -82,7 +82,7 @@ window.SITE = {
   /* ---------- SECURITY ----------
      If you buy a domain later, put it here, e.g. "haydarekarrar.com".
      The site refuses to run inside someone else's page (clickjacking guard). */
-  domain: "",
+  domain: "haydar-e-karrar.github.io",
 
   /* ---------- EFFECTS ---------- */
   bootSequence: true,     /* hacker intro on first visit */

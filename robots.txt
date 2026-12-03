@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://haydar-e-karrar.github.io/sitemap.xml
