@@ -52,9 +52,9 @@ h2{font:600 clamp(32px,5vw,52px)/1.05 var(--serif);letter-spacing:.04em;margin:.
 .hero{position:relative;z-index:2;min-height:100svh;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(ellipse at 50% 55%,rgba(217,169,61,.12),transparent 60%)}
 .globe{position:absolute;inset:0;width:100%;height:100%}
-.hero-in{position:relative;text-align:center;padding:110px 18px 90px;max-width:1100px}
+.hero-in{position:relative;text-align:center;padding:110px 18px 90px;max-width:1400px}
 .pre{font:13px var(--mono);color:var(--grn);margin:0 0 14px;letter-spacing:.1em}
-.glitch{position:relative;margin:0;font:700 clamp(44px,11.5vw,128px)/1 var(--serif);letter-spacing:.05em;
+.glitch{position:relative;margin:0;font:700 clamp(24px,7.4vw,120px)/1 var(--serif);letter-spacing:.04em;white-space:nowrap;
   background:linear-gradient(180deg,#fff1c8 0%,#e8c06a 45%,#b07f22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 28px rgba(217,169,61,.28))}
 .glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text;opacity:.8}

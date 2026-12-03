@@ -71,7 +71,7 @@ window.SITE = {
   /* ---------- CONTACT ----------
      Leave "" to hide. Email is scrambled on the page so bots can't scrape it. */
   contact: {
-    email: "",
+    email: "haydarekarrar@proton.me",
     instagram: "",
     x: "",
     facebook: "",
