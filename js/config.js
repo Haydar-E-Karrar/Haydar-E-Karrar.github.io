@@ -1,0 +1,90 @@
+/* =====================================================================
+   HAYDAR E KARRAR — SITE CONFIG
+   ---------------------------------------------------------------------
+   This is the ONLY file you need to edit to change the website.
+   Rules:
+   - Keep text inside "quotes". If your text has a " inside it, use \"
+   - Every item ends with a comma
+   - Leave a link as "" to hide its button
+   - Images go in the assets/img folder. Then write the path here
+===================================================================== */
+
+window.SITE = {
+
+  /* ---------- IDENTITY ---------- */
+  name: "Haydar E Karrar",
+  tagline: ["Fights.", "Hacks.", "Writes."],
+  subline: "Everything he puts on the page, he has lived first.",
+  origin: "Punjab, Pakistan",
+  photo: "assets/img/author.jpg",
+
+  /* ---------- BIO (shown in the Dossier) ---------- */
+  bio: [
+    "Haydar E Karrar fights, hacks and writes.",
+    "He's a mixed martial artist and trained in firearms. He's also an ethical hacker and OSINT specialist who knows how people leave traces and how to find them. A debater and a poet as well.",
+    "Everything he puts on the page, he has lived first."
+  ],
+  skills: ["Mixed martial arts", "Firearms trained", "Ethical hacking", "OSINT", "Debate", "Poetry"],
+
+  /* ---------- PUBLISHED BOOKS ----------
+     The FIRST book is the big 3D feature. Add more books below it
+     by copying one { ... } block. */
+  books: [
+    {
+      title: "When Love Meets Duty",
+      kicker: "A novel of love and intelligence",
+      tagline: "Her watch kept time. His counted it down.",
+      genre: "Fiction · Romantic suspense",
+      isbn: "979-8-14-010359-0",
+      front: "assets/img/wlmd-front.jpg",
+      back: "assets/img/wlmd-back.jpg",
+      spineColor: "#120f0d",
+      hook: "She fell for the man. She never met the soldier.",
+      blurb: [
+        "2:07 a.m. Islamabad. A friend request with no face and no name.",
+        "Sehar should have deleted it. She codes for a Dubai company through the night. Her salary is late and her rent is due Friday. She has no time for strangers.",
+        "But this one says he works in insurance. Yet he knows her tea has gone cold before she does. He calls a minute before she signs a contract that would have ruined her. And when four shipping containers at her company don't add up, he already knows why.",
+        "She thinks she found him by chance. She didn't.",
+        "Her name was in a file long before his first message. Forty names. Hers was marked lonely and easy to reach. Now a tall man in a pale cap is watching them both and someone inside his own world is selling secrets.",
+        "She was his assignment. Then she became the one thing he couldn't let them take."
+      ],
+      closer: "And far from Islamabad a clock has already started ticking.",
+      excerpt: ["“Was I a file?”", "“Yes,” he said.", "It was the plainest word he had spoken in a week."],
+      links: {
+        amazon: "https://www.amazon.com/dp/B0HRSV76YX",
+        goodreads: "https://www.goodreads.com/book/show/265886431-when-love-meets-duty",
+        daastan: ""            /* paste Daastan link here when it's live */
+      }
+    }
+  ],
+
+  /* ---------- UPCOMING BOOKS (the Vault) ----------
+     When a cover is ready, put the image in assets/img and add:
+     cover: "assets/img/your-file.jpg",
+     When it's out, move it up into "books" above. */
+  upcoming: [
+    { title: "Mubarizun", note: "Martial doctrine", status: "Release pending", cover: "" },
+    { title: "The Orphan Who Adopted the World", note: "Biography of the Prophet ﷺ", status: "Release pending", cover: "" },
+    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", cover: "" }
+  ],
+
+  /* ---------- CONTACT ----------
+     Leave "" to hide. Email is scrambled on the page so bots can't scrape it. */
+  contact: {
+    email: "",
+    instagram: "",
+    x: "",
+    facebook: "",
+    tiktok: "",
+    youtube: ""
+  },
+
+  /* ---------- SECURITY ----------
+     If you buy a domain later, put it here, e.g. "haydarekarrar.com".
+     The site refuses to run inside someone else's page (clickjacking guard). */
+  domain: "",
+
+  /* ---------- EFFECTS ---------- */
+  bootSequence: true,     /* hacker intro on first visit */
+  codeRain: true          /* falling code in the background */
+};

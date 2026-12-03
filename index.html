@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0908">
+<title>Haydar E Karrar</title>
+<meta name="description" content="Haydar E Karrar. Author of When Love Meets Duty. Mixed martial artist, ethical hacker, OSINT specialist, debater and poet.">
+<meta property="og:title" content="Haydar E Karrar">
+<meta property="og:description" content="Fights. Hacks. Writes. Author of When Love Meets Duty.">
+<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="artifact-thumbnail" href="assets/img/share.jpg">
+</head>
+<body>
+
+<!-- BOOT SCREEN -->
+<div id="boot" class="boot" aria-hidden="true">
+  <pre id="bootLog" class="boot-log"></pre>
+  <button id="bootSkip" class="boot-skip" type="button">skip &rsaquo;</button>
+</div>
+
+<canvas id="rain" class="rain" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Home"><span>H</span><b>E</b><span>K</span></a>
+  <nav class="links">
+    <a href="#dossier">Dossier</a>
+    <a href="#book">The Book</a>
+    <a href="#vault">Vault</a>
+    <a href="#shell">Terminal</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="globe" class="globe" aria-hidden="true"></canvas>
+  <div class="hud hud-tl" aria-hidden="true"><span>NODE // PK</span><span id="clock">--:--:--</span></div>
+  <div class="hud hud-tr" aria-hidden="true"><span>CHANNEL</span><span class="ok">ENCRYPTED</span></div>
+  <div class="hud hud-bl" aria-hidden="true"><span>TRACKERS</span><span class="ok">0 FOUND</span></div>
+  <div class="hud hud-br" aria-hidden="true"><span>SCROLL</span><span class="blink">&darr;</span></div>
+  <div class="hero-in">
+    <p class="pre">&gt; identity verified</p>
+    <h1 id="heroName" class="glitch" data-text="HAYDAR E KARRAR">HAYDAR E KARRAR</h1>
+    <p class="typed"><span id="typed"></span><i class="caret"></i></p>
+    <p id="subline" class="subline"></p>
+    <div class="cta">
+      <a href="#book" class="btn gold">Open the file</a>
+      <a id="heroBuy" href="#book" class="btn ghost" rel="noopener noreferrer" target="_blank">Buy on Amazon</a>
+    </div>
+  </div>
+</section>
+
+<!-- DOSSIER -->
+<section id="dossier" class="band dossier reveal">
+  <div class="wrap dgrid">
+    <figure class="mug">
+      <img id="photo" alt="Haydar E Karrar" loading="lazy" width="720" height="1280">
+      <span class="beam" aria-hidden="true"></span>
+      <span class="corners" aria-hidden="true"></span>
+      <figcaption>SUBJECT 01 // FACE NOT ON RECORD</figcaption>
+    </figure>
+    <div class="file">
+      <div class="stamp" aria-hidden="true">CLASSIFIED</div>
+      <p class="label">&gt; cat dossier.txt</p>
+      <h2>The Author</h2>
+      <dl class="facts">
+        <div><dt>Name</dt><dd id="fName"></dd></div>
+        <div><dt>Origin</dt><dd id="fOrigin"></dd></div>
+        <div><dt>Status</dt><dd><span class="dot"></span>Active</dd></div>
+        <div><dt>Last seen</dt><dd><span class="redact" data-r="████████████">Somewhere between the page and the field</span></dd></div>
+      </dl>
+      <div id="bio" class="bio"></div>
+      <ul id="skills" class="skills"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED BOOK -->
+<section id="book" class="band book reveal">
+  <div class="wrap bgrid">
+    <div class="stage">
+      <div class="book3d-wrap" id="bookWrap">
+        <div class="book3d" id="book3d">
+          <div class="face front"><img id="bFront" alt="" width="750" height="1200"></div>
+          <div class="face back"><img id="bBack" alt="" width="750" height="1200"></div>
+          <div class="face spine"><span id="bSpine"></span></div>
+          <div class="face pages-r"></div>
+          <div class="face pages-t"></div>
+          <div class="face pages-b"></div>
+        </div>
+        <div class="floor" aria-hidden="true"></div>
+      </div>
+      <div class="turn">
+        <button type="button" data-turn="front">Front</button>
+        <button type="button" data-turn="spine">Spine</button>
+        <button type="button" data-turn="back">Back</button>
+      </div>
+      <p class="hint">Drag the book to spin it</p>
+    </div>
+    <div class="info">
+      <p class="label" id="bKicker"></p>
+      <h2 id="bTitle"></h2>
+      <p class="hook" id="bHook"></p>
+      <div class="intercept">
+        <p class="itop"><span>INTERCEPT 0207</span><span class="rec">● REC</span></p>
+        <pre id="excerpt" class="ex"></pre>
+      </div>
+      <div id="bBlurb" class="blurb"></div>
+      <p class="closer" id="bCloser"></p>
+      <div class="buy" id="bBuy"></div>
+      <p class="meta" id="bMeta"></p>
+    </div>
+  </div>
+  <div id="shelf" class="wrap shelf"></div>
+</section>
+
+<!-- VAULT -->
+<section id="vault" class="band vault reveal">
+  <div class="wrap">
+    <p class="label">&gt; ls /vault --upcoming</p>
+    <h2>The Vault</h2>
+    <p class="lede">Files still sealed. Access opens on release.</p>
+    <div id="vaultGrid" class="vgrid"></div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="shell" class="band shell reveal">
+  <div class="wrap">
+    <p class="label">&gt; ssh guest@karrar</p>
+    <h2>Secure Shell</h2>
+    <p class="lede">You found the back door. Type <b>help</b> to see what it does.</p>
+    <div class="term" id="term">
+      <div class="tbar"><i></i><i></i><i></i><span>guest@karrar: ~</span></div>
+      <div class="tout" id="tout" aria-live="polite"></div>
+      <form id="tform" class="tline" autocomplete="off">
+        <label for="tin">guest@karrar:~$</label>
+        <input id="tin" type="text" spellcheck="false" autocapitalize="off" maxlength="60" enterkeyhint="go">
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="band contact reveal">
+  <div class="wrap">
+    <p class="label">&gt; open --secure-line</p>
+    <h2>Make Contact</h2>
+    <p class="lede">Readers, press and publishers. One line in.</p>
+    <div id="lines" class="lines"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> Haydar E Karrar. All rights reserved.</p>
+  <p class="clean">No cookies. No trackers. No backend.</p>
+</footer>
+
+<noscript><p class="nojs">Haydar E Karrar. Author of When Love Meets Duty. Turn on JavaScript for the full site.</p></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
