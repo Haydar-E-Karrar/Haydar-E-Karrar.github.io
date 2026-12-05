@@ -78,7 +78,8 @@
     $("bCloser").textContent = B.closer || "";
     var buy = $("bBuy");
     if (safeUrl(L.amazon)) buy.appendChild(extLink(L.amazon, "btn gold", "Buy on Amazon"));
-    if (safeUrl(L.daastan)) buy.appendChild(extLink(L.daastan, "btn ghost", "Order in Pakistan"));
+    if (safeUrl(L.hoc)) buy.appendChild(extLink(L.hoc, "btn ghost", "Buy in Pakistan (HOC)"));
+    if (safeUrl(L.daastan)) buy.appendChild(extLink(L.daastan, "btn ghost", "Order on Daastan"));
     if (safeUrl(L.goodreads)) buy.appendChild(extLink(L.goodreads, "btn ghost", "Goodreads"));
     $("bMeta").textContent = [B.genre, B.isbn ? "ISBN " + B.isbn : ""].filter(Boolean).join("   //   ");
   }
@@ -145,6 +146,7 @@
     lines.appendChild(a);
   });
   if (safeUrl(L.goodreads)) { var g = lineEl("a", ICONS.book, "Goodreads", "Follow the author"); g.href = L.goodreads; g.target = "_blank"; g.rel = "noopener noreferrer"; lines.appendChild(g); }
+  if (safeUrl(L.hoc)) { var hc = lineEl("a", ICONS.cart, "HOC Publications", "Order in Pakistan"); hc.href = L.hoc; hc.target = "_blank"; hc.rel = "noopener noreferrer"; lines.appendChild(hc); }
   if (safeUrl(L.amazon)) { var am = lineEl("a", ICONS.cart, "Amazon", "Get the book"); am.href = L.amazon; am.target = "_blank"; am.rel = "noopener noreferrer"; lines.appendChild(am); }
 
   function scramble(el, finalText, done) {
@@ -350,7 +352,7 @@
       help: function () { print("commands:\n  whoami     who runs this node\n  book       the current release\n  buy        where to get it\n  vault      upcoming files\n  skills     verified capabilities\n  contact    open a line\n  date       local time at node\n  clear      wipe the screen", "g"); },
       whoami: function () { print((S.bio || []).join(" ")); },
       book: function () { print(B.title + "\n" + (B.tagline || "") + "\n\n" + (B.blurb || [])[0], "g"); },
-      buy: function () { print("Amazon:    " + (L.amazon || "n/a") + "\nGoodreads: " + (L.goodreads || "n/a") + (L.daastan ? "\nPakistan:  " + L.daastan : "")); },
+      buy: function () { print("Amazon:    " + (L.amazon || "n/a") + (L.hoc ? "\nPakistan:  " + L.hoc : "") + (L.daastan ? "\nDaastan:   " + L.daastan : "") + "\nGoodreads: " + (L.goodreads || "n/a")); },
       vault: function () { print(up || "  vault empty"); print("access denied. release pending.", "r"); },
       skills: function () { print((S.skills || []).map(function (s) { return "  ✓ " + s; }).join("\n")); },
       contact: function () { location.hash = "contact"; print("routing you to a secure line..."); },
