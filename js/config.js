@@ -24,7 +24,7 @@ window.SITE = {
     "He's a mixed martial artist and trained in firearms. He's also an ethical hacker and OSINT specialist who knows how people leave traces and how to find them. A debater and a poet as well.",
     "Everything he puts on the page, he has lived first."
   ],
-  skills: ["Mixed martial arts", "Firearms trained", "Ethical hacking", "OSINT", "Debate", "Poetry", "Certified fitness trainer"],
+  skills: ["Mixed Martial Arts", "Firearms Trained", "Ethical Hacking", "OSINT", "Debate", "Poetry", "Certified Fitness Trainer"],
 
   /* ---------- PUBLISHED BOOKS ----------
      The FIRST book is the big 3D feature. Add more books below it

@@ -52,6 +52,8 @@
   $("subline").textContent = S.subline || "";
   var hb = $("heroBuy");
   if (safeUrl(L.amazon)) hb.href = L.amazon; else hb.remove();
+  var hh = $("heroHoc");
+  if (safeUrl(L.hoc)) hh.href = L.hoc; else hh.remove();
   $("year").textContent = new Date().getFullYear();
 
   /* dossier */
