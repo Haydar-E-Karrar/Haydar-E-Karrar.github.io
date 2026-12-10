@@ -50,6 +50,7 @@ window.SITE = {
       ],
       closer: "And far from Islamabad a clock has already started ticking.",
       excerpt: ["“Was I a file?”", "“Yes,” he said.", "It was the plainest word he had spoken in a week."],
+      sample: "read.html",     /* opening chapters page. "" hides the button */
       links: {
         amazon: "https://www.amazon.com/dp/B0HRSV76YX",
         goodreads: "https://www.goodreads.com/book/show/265886431-when-love-meets-duty",

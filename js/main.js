@@ -79,6 +79,7 @@
     });
     $("bCloser").textContent = B.closer || "";
     var buy = $("bBuy");
+    if (/^[a-z0-9-]+\.html$/i.test(B.sample || "")) { var rd = h("a", "btn readbtn", "Decrypt chapters one & two"); rd.href = B.sample; buy.appendChild(rd); }
     if (safeUrl(L.amazon)) buy.appendChild(extLink(L.amazon, "btn gold", "Buy on Amazon"));
     if (safeUrl(L.hoc)) buy.appendChild(extLink(L.hoc, "btn ghost", "Buy in Pakistan (HOC)"));
     if (safeUrl(L.daastan)) buy.appendChild(extLink(L.daastan, "btn ghost", "Order on Daastan"));

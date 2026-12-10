@@ -204,3 +204,28 @@ h2{font:600 clamp(32px,5vw,52px)/1.05 var(--serif);letter-spacing:.04em;margin:.
 .foot{position:relative;z-index:2;padding:34px max(5vw,18px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font:12px var(--mono);color:var(--mute);background:var(--bg)}
 .foot p{margin:0}.clean{color:var(--grn)}
 .nojs{position:relative;z-index:5;text-align:center;padding:20px}
+
+/* ---------- reading page ---------- */
+.readbtn{flex:1 0 100%;border-color:var(--grn);color:var(--grn)}
+.readbtn:hover{background:rgba(127,209,139,.1);box-shadow:0 0 30px rgba(127,209,139,.2)}
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60}
+.prog i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.reader{position:relative;z-index:2;max-width:calc(34em + 40px);margin:0 auto;padding:0 20px 90px;font-size:clamp(18px,1.4vw + 12px,20px);line-height:1.75}
+.rhead{text-align:center;padding:150px 0 70px;border-bottom:1px dashed var(--line)}
+.rhead h1{margin:0 0 18px;font:700 clamp(34px,7vw,58px)/1.08 var(--serif);letter-spacing:.04em;text-wrap:balance;
+  background:linear-gradient(180deg,#fff1c8,#e8c06a 45%,#b07f22);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rhead .subline{margin:0 auto}
+.chap{padding:70px 0 20px}
+.chap+.chap{border-top:1px dashed var(--line);margin-top:60px}
+.chap h2{font-size:clamp(30px,5vw,44px);margin:.2em 0 1em}
+.chap p:not(.label){margin:0 0 .85em;color:#e6dccb}
+.chap i{color:var(--gold2)}
+.sealed{position:relative;overflow:hidden;margin-top:70px;padding:clamp(24px,5vw,44px);border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel)}
+.sealed .stamp{opacity:.85;transform:rotate(8deg);top:16px;transition:none}
+.sealed h2{font-size:clamp(28px,5vw,42px);margin-top:.7em}
+.sealed p:not(.label){color:var(--mute);margin:0 0 24px}
+.sealed .buy{margin:0}
+.nb{white-space:nowrap}
+@media(max-width:600px){.sealed .stamp{top:auto;bottom:30px;right:22px}}
+.foot .clean a{color:var(--grn)}
+@media print{body.reading{display:none}}
