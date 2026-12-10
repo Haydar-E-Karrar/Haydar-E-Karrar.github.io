@@ -67,7 +67,8 @@ window.SITE = {
   upcoming: [
     { title: "Mubarizun", note: "Martial doctrine", status: "Release pending", cover: "" },
     { title: "The Orphan Who Adopted the World", note: "Biography of the Prophet ﷺ", status: "Release pending", cover: "" },
-    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", cover: "" }
+    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", cover: "" },
+    { title: "Goodbye Canvas", note: "Novel", status: "Release pending", cover: "" }
   ],
 
   /* ---------- CONTACT ----------
