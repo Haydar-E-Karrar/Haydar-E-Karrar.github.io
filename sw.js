@@ -4,7 +4,7 @@
    show up straight away. Images are kept on the phone for speed.
    If you ever want to force every installed app to start fresh,
    change the number in VERSION below. */
-var VERSION = "hek-v1";
+var VERSION = "hek-v2";
 var CORE = [
   "/", "/index.html", "/read.html", "/404.html",
   "/css/style.css", "/js/config.js", "/js/main.js", "/js/read.js", "/js/app.js",
