@@ -21,10 +21,14 @@ window.SITE = {
   /* ---------- BIO (shown in the Dossier) ---------- */
   bio: [
     "Haydar E Karrar fights, hacks and writes.",
-    "He's a mixed martial artist and trained in firearms. He's also an ethical hacker and OSINT specialist who knows how people leave traces and how to find them. A debater and a poet as well.",
-    "Everything he puts on the page, he has lived first."
+    "He's a mixed martial artist and trained in firearms. He's also an ethical hacker and OSINT specialist who knows how people leave traces and how to find them. A debater and a poet as well."
   ],
   skills: ["Mixed Martial Arts", "Firearms Trained", "Ethical Hacking", "OSINT", "Debate", "Poetry", "Certified Fitness Trainer"],
+
+  /* ---------- BOOK ON THE FIRST SCREEN ----------
+     Which published book shows at the very top, next to the buy buttons.
+     1 = first book in the list below, 2 = second book and so on. */
+  heroBook: 1,
 
   /* ---------- PUBLISHED BOOKS ----------
      Every book here gets its own 3D section. Add more books below
@@ -35,7 +39,7 @@ window.SITE = {
       kicker: "A novel of love and intelligence",
       tagline: "Her watch kept time. His counted it down.",
       genre: "Fiction · Romantic suspense",
-      isbn: "979-8-14-010359-0",
+      isbn: "979-8140103590",
       front: "assets/img/wlmd-front.jpg",
       back: "assets/img/wlmd-back.jpg",
       spineColor: "#120f0d",
@@ -74,7 +78,7 @@ window.SITE = {
         "It's 1:14 a.m. in Bahria Town, Islamabad when the order lands on Zimal Mustafa's phone. An Army captain wants his portrait painted in uniform. He pays in full and gives her one instruction. Don't post it.",
         "She paints it. He goes quiet.",
         "Two months later Captain Unaiz Kayani walks into an Islamabad exhibition and stops at a sketch with no name card. He knows it's hers from the signature in the corner.",
-        "He's cold, moody and hard to talk to. He calls every night from Kashmir anyway. Zimal knows he was Special Forces. She doesn't know what he does now or why his phone can go dead for days.",
+        "He's cold, moody and hard to talk to. He calls every night from Kashmir anyway. Zimal knows he was Special Forces. She doesn't know what he does now or why his phone can go dead for weeks.",
         "Ten days of leave change everything. Then a burst of fire from across the river almost ends it.",
         "He survives. There are Friday drives from Nowshera, a swan boat stuck in the reeds at Lake View and a promise to send his mother to her door."
       ],
@@ -82,8 +86,8 @@ window.SITE = {
       excerpt: ["“Why didn't you answer?”", "“I didn't know what to say.”", "“You could have said yes.”"],
       sample: "",
       links: {
-        amazon: "https://www.amazon.com/s?k=9798157588540",   /* replace with the book's own Amazon link */
-        goodreads: "",
+        amazon: "https://www.amazon.com/dp/B0HXZLH52C",
+        goodreads: "https://www.goodreads.com/book/show/270886144-goodbye-canvas",
         hoc: "",
         daastan: ""
       }
@@ -91,19 +95,21 @@ window.SITE = {
   ],
 
   /* ---------- UPCOMING BOOKS (the Vault) ----------
-     When a cover is ready, put the image in assets/img and add:
-     cover: "assets/img/your-file.jpg",
+     "teaser" is the blurred art shown while a book is still sealed.
+     When the real cover is ready, put the image in assets/img and fill in:
+     cover: "assets/img/your-file.jpg",   (it replaces the teaser)
      When it's out, move it up into "books" above. */
   upcoming: [
-    { title: "Mubarizun", note: "Martial doctrine", status: "Release pending", cover: "" },
-    { title: "The Orphan Who Adopted the World", note: "Biography of the Prophet ﷺ", status: "Release pending", cover: "" },
-    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", cover: "" }
+    { title: "Mubarizun", note: "Martial doctrine", status: "Release pending", teaser: "assets/img/vault-1.svg", cover: "" },
+    { title: "The Orphan Who Adopted the World", note: "Biography of the Prophet ﷺ", status: "Release pending", teaser: "assets/img/vault-2.svg", cover: "" },
+    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", teaser: "assets/img/vault-3.svg", cover: "" }
   ],
 
   /* ---------- CONTACT ----------
      Leave "" to hide. Email is scrambled on the page so bots can't scrape it. */
   contact: {
     email: "haydarekarrar@proton.me",
+    goodreads: "https://www.goodreads.com/author/show/49148265.Haydar_E_Karrar_",   /* author profile */
     instagram: "",
     x: "",
     facebook: "",

@@ -45,15 +45,20 @@
 
   /* ================= CONTENT ================= */
   var B = (S.books || [])[0] || {};
-  var L = B.links || {};
   document.title = S.name || document.title;
   var nameUp = (S.name || "").toUpperCase();
   $("heroName").textContent = nameUp; $("heroName").setAttribute("data-text", nameUp);
   $("subline").textContent = S.subline || "";
-  var hb = $("heroBuy");
-  if (safeUrl(L.amazon)) hb.href = L.amazon; else hb.remove();
-  var hh = $("heroHoc");
-  if (safeUrl(L.hoc)) hh.href = L.hoc; else hh.remove();
+  /* the book shown on the first screen */
+  (function () {
+    var n = Math.max(1, S.heroBook | 0), hero = (S.books || [])[n - 1]; if (!hero) { n = 1; hero = B; }
+    var K = hero.links || {}, to = n > 1 ? "#book-" + n : "#book";
+    $("heroCover").src = hero.front || ""; $("heroCover").alt = (hero.title || "") + " front cover";
+    $("heroTitle").textContent = hero.title || ""; $("heroHook").textContent = hero.hook || hero.tagline || "";
+    $("heroLink").href = to; $("heroOpen").href = to;
+    if (safeUrl(K.amazon)) $("heroBuy").href = K.amazon; else $("heroBuy").remove();
+    if (safeUrl(K.hoc)) $("heroHoc").href = K.hoc; else $("heroHoc").remove();
+  })();
   $("year").textContent = new Date().getFullYear();
 
   /* dossier */
@@ -88,6 +93,7 @@
   })();
   function fillBook(bk, root, r) {
     var K = bk.links || {};
+    r.bFront.draggable = false; r.bBack.draggable = false;
     r.bFront.src = bk.front || ""; r.bFront.alt = bk.title + " front cover";
     r.bBack.src = bk.back || ""; r.bBack.alt = bk.title + " back cover";
     r.bSpine.textContent = (bk.title + "  ·  " + (S.name || "")).toUpperCase();
@@ -111,12 +117,41 @@
     r.bMeta.textContent = [bk.genre, bk.isbn ? "ISBN " + bk.isbn : ""].filter(Boolean).join("   //   ");
   }
 
+  /* menu: one entry per book, collapses behind a button on small screens */
+  (function () {
+    var nav = $("navLinks"), books = $("navBooks"), btn = $("navBtn"), bar = nav.parentNode;
+    if (views.length && views.length <= 3) {
+      views.forEach(function (v) { var a = h("a", "", v.book.title); a.href = "#" + v.root.id; nav.insertBefore(a, books); });
+      books.remove();
+    }
+    bar.classList.add("menu");
+    function open(on) { bar.classList.toggle("open", on); btn.setAttribute("aria-expanded", on ? "true" : "false"); btn.textContent = on ? "Close" : "Menu"; }
+    btn.addEventListener("click", function () { open(!bar.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });
+    document.addEventListener("click", function (e) { if (!bar.contains(e.target)) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && bar.classList.contains("open")) { open(false); btn.focus(); } });
+    /* light up the section being read */
+    if ("IntersectionObserver" in window) {
+      var map = {}, spy = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { var a = map[e.target.id]; if (!a) return; if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      }, { rootMargin: "-45% 0px -54% 0px" });
+      nav.querySelectorAll("a").forEach(function (a) { var id = a.getAttribute("href").slice(1), sec = $(id); if (sec) { map[id] = a; spy.observe(sec); } });
+    }
+    /* links straight to a book that was built by this script */
+    if (/^#book-\d+$/.test(location.hash)) { var to = $(location.hash.slice(1)); if (to) to.scrollIntoView(); }
+  })();
+
   /* vault */
   (S.upcoming || []).forEach(function (u, i) {
     var c = h("article", "vcard");
     var top = h("div", "vn"); top.appendChild(h("span", "", "FILE " + String(i + 1).padStart(3, "0"))); top.appendChild(h("span", "", "SEALED"));
     c.appendChild(top);
-    if (u.cover) { var im = h("img", "cv"); im.src = u.cover; im.alt = u.title + " cover"; im.loading = "lazy"; c.appendChild(im); }
+    if (!u.cover && u.teaser) {
+      var tz = h("div", "tease"), ti = h("img"); ti.src = u.teaser; ti.alt = ""; ti.loading = "lazy"; ti.draggable = false;
+      var tb = h("span", "tease-bar"); tb.appendChild(icon(ICONS.lock)); tb.appendChild(h("span", "", "Cover sealed"));
+      tz.appendChild(ti); tz.appendChild(tb); c.appendChild(tz);
+    }
+    else if (u.cover) { var im = h("img", "cv"); im.src = u.cover; im.alt = u.title + " cover"; im.loading = "lazy"; c.appendChild(im); }
     else { var lk = h("div", "lock"); lk.appendChild(icon(ICONS.lock)); lk.firstChild.style.color = "#d9a93d"; c.appendChild(lk); }
     c.appendChild(h("h3", "", u.title));
     if (u.note) c.appendChild(h("p", "note", u.note));
@@ -164,9 +199,16 @@
     var a = lineEl("a", ICONS.link, s[1], u.replace(/^https:\/\/(www\.)?/, "")); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
     lines.appendChild(a);
   });
-  if (safeUrl(L.goodreads)) { var g = lineEl("a", ICONS.book, "Goodreads", "Follow the author"); g.href = L.goodreads; g.target = "_blank"; g.rel = "noopener noreferrer"; lines.appendChild(g); }
-  if (safeUrl(L.hoc)) { var hc = lineEl("a", ICONS.cart, "HOC Publications", "Order in Pakistan"); hc.href = L.hoc; hc.target = "_blank"; hc.rel = "noopener noreferrer"; lines.appendChild(hc); }
-  if (safeUrl(L.amazon)) { var am = lineEl("a", ICONS.cart, "Amazon", "Get the book"); am.href = L.amazon; am.target = "_blank"; am.rel = "noopener noreferrer"; lines.appendChild(am); }
+  if (safeUrl(C.goodreads)) { var g = lineEl("a", ICONS.book, "Goodreads", "Follow the author"); g.href = C.goodreads; g.target = "_blank"; g.rel = "noopener noreferrer"; lines.appendChild(g); }
+  /* one card for every book in every shop that sells it */
+  (S.books || []).forEach(function (bk) {
+    var K = bk.links || {};
+    [["amazon", "Amazon"], ["hoc", "HOC, Pakistan"], ["daastan", "Daastan, Pakistan"]].forEach(function (s) {
+      var u = safeUrl(K[s[0]]); if (!u) return;
+      var a = lineEl("a", ICONS.cart, s[1], bk.title); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
+      $("stores").appendChild(a);
+    });
+  });
 
   function scramble(el, finalText, done) {
     var chars = "ABCDEF0123456789#$%&@*", n = 0, max = reduce ? 1 : 22;
@@ -187,7 +229,7 @@
   else {
     var log = $("bootLog");
     var steps = [
-      ["", "> init secure_session --node PK"], ["", "> handshake ............ "], ["g", "OK"],
+      ["", "> init secure_session --node PK"], ["", "\n> handshake ............ "], ["g", "OK"],
       ["", "\n> tls 1.3 // aes-256-gcm // forward secrecy ... "], ["g", "ON"],
       ["", "\n> scanning for trackers ... "], ["g", "0 found"],
       ["", "\n> resolving identity ... "], ["r", "REDACTED"],
@@ -275,7 +317,7 @@
           var q = proj(slerp(ar.a, ar.b, tail + (head - tail) * k / 24));
           k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]);
         }
-        ctx.strokeStyle = "rgba(241,216,154,0.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.strokeStyle = "rgba(241,216,154,0.38)"; ctx.lineWidth = 1; ctx.stroke();
         var hp = proj(slerp(ar.a, ar.b, head));
         ctx.fillStyle = "#fff1c8"; ctx.beginPath(); ctx.arc(hp[0], hp[1], 2.2, 0, 7); ctx.fill();
         ar.t += ar.sp; if (ar.t > 1.35) { ar.a = rnd(); ar.b = rnd(); ar.t = 0; }
@@ -319,7 +361,8 @@
   views.forEach(function (v) {
     var bk = v.refs.book3d, wrap = v.refs.bookWrap; if (!bk) return;
     bk.classList.add("drag");
-    var ry = -28, rx = 4, target = -28, drag = false, sx = 0, start = 0, lastUse = 0, t0 = performance.now();
+    var ry = -28, rx = 4, target = -28, drag = false, sx = 0, start = 0, lastUse = 0, t0 = performance.now(), onScreen = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }).observe(wrap);
     var stops = { front: -24, spine: 70, back: 180 };
     var btns = v.root.querySelectorAll("[data-turn]");
     function mark(k) { btns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-turn") === k); }); }
@@ -330,11 +373,18 @@
       });
     });
     mark("front");
-    wrap.addEventListener("pointerdown", function (e) { drag = true; sx = e.clientX; start = target; wrap.setPointerCapture(e.pointerId); });
+    wrap.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    wrap.addEventListener("pointerdown", function (e) { if (e.button) return; drag = true; sx = e.clientX; start = target; wrap.setPointerCapture(e.pointerId); });
     wrap.addEventListener("pointermove", function (e) { if (!drag) return; target = start + (e.clientX - sx) * 0.6; ry = target; lastUse = performance.now(); });
-    function up() { drag = false; lastUse = performance.now(); }
+    function near() {   /* which side is facing the reader now */
+      var best = "front", least = 999;
+      Object.keys(stops).forEach(function (k) { var d = Math.abs(((target - stops[k]) % 360 + 540) % 360 - 180); if (d < least) { least = d; best = k; } });
+      return best;
+    }
+    function up() { if (!drag) return; drag = false; lastUse = performance.now(); mark(near()); }
     wrap.addEventListener("pointerup", up); wrap.addEventListener("pointercancel", up);
     (function loop(now) {
+      if (!onScreen) { requestAnimationFrame(loop); return; }
       var idle = !reduce && !drag && now - lastUse > 3500;
       var sway = idle ? Math.sin((now - t0) / 1400) * 14 : 0;
       ry += (target + sway - ry) * (drag ? 1 : 0.07);
@@ -364,7 +414,10 @@
   /* ================= TERMINAL ================= */
   (function shell() {
     var out = $("tout"), form = $("tform"), inp = $("tin"), hist = [], hi = 0;
-    function print(text, cls) { out.appendChild(h("div", cls || "", text)); out.scrollTop = out.scrollHeight; }
+    function print(text, cls) {
+      var row = h("div", cls || "");
+      String(text).split(/(https:\/\/\S+)/).forEach(function (bit) { row.appendChild(safeUrl(bit) ? extLink(bit, "", bit) : document.createTextNode(bit)); });
+      out.appendChild(row); out.scrollTop = out.scrollHeight; }
     var up = (S.upcoming || []).map(function (u) { return "  [sealed] " + u.title; }).join("\n");
     var cmds = {
       help: function () { print("commands:\n  whoami     who runs this node\n  book       the published novels\n  buy        where to get it\n  vault      upcoming files\n  skills     verified capabilities\n  contact    open a line\n  date       local time at node\n  clear      wipe the screen", "g"); },
@@ -393,15 +446,17 @@
     };
     print("Connected to karrar node. Last login: never.");
     print("Type 'help' to list commands.", "g");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var raw = inp.value.trim().slice(0, 60); inp.value = "";
-      if (!raw) return;
+    form.addEventListener("submit", function (e) { e.preventDefault(); var raw = inp.value.trim().slice(0, 60); inp.value = ""; if (raw) run(raw); });
+    [["whoami", "who runs this node"], ["book", "the novels"], ["buy", "where to get them"], ["vault", "sealed files"], ["skills", "verified"], ["date", "local time"], ["clear", "wipe the screen"]].forEach(function (q) {
+      var b = h("button"); b.type = "button"; b.appendChild(h("b", "", q[0])); b.appendChild(h("span", "", q[1]));
+      b.addEventListener("click", function () { run(q[0]); }); $("quick").appendChild(b);
+    });
+    function run(raw) {
       hist.push(raw); hi = hist.length;
       print("guest@karrar:~$ " + raw, "u");
       var parts = raw.toLowerCase().split(/\s+/), fn = cmds[parts[0]];
       if (fn) fn(parts[1]); else print(parts[0] + ": command not found. try 'help'", "r");
-    });
+    }
     inp.addEventListener("keydown", function (e) {
       if (e.key === "ArrowUp" && hi > 0) { inp.value = hist[--hi]; e.preventDefault(); }
       if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ""; e.preventDefault(); }

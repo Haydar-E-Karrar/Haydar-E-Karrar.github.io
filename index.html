@@ -31,9 +31,9 @@
 <link rel="artifact-thumbnail" href="assets/img/share.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"https://haydar-e-karrar.github.io/#author","name":"Haydar E Karrar","url":"https://haydar-e-karrar.github.io/","image":"https://haydar-e-karrar.github.io/assets/img/author.jpg","jobTitle":"Author","homeLocation":"Punjab, Pakistan","knowsAbout":["Mixed martial arts","Fitness training","Ethical hacking","OSINT","Debate","Poetry"],"sameAs":["https://www.goodreads.com/book/show/265886431-when-love-meets-duty"]},
+{"@type":"Person","@id":"https://haydar-e-karrar.github.io/#author","name":"Haydar E Karrar","url":"https://haydar-e-karrar.github.io/","image":"https://haydar-e-karrar.github.io/assets/img/author.jpg","jobTitle":"Author","homeLocation":"Punjab, Pakistan","knowsAbout":["Mixed martial arts","Fitness training","Ethical hacking","OSINT","Debate","Poetry"],"sameAs":["https://www.goodreads.com/author/show/49148265.Haydar_E_Karrar_"]},
 {"@type":"Book","name":"When Love Meets Duty","author":{"@id":"https://haydar-e-karrar.github.io/#author"},"isbn":"9798140103590","bookFormat":"https://schema.org/Paperback","genre":"Romantic suspense","image":"https://haydar-e-karrar.github.io/assets/img/wlmd-front.jpg","url":"https://www.amazon.com/dp/B0HRSV76YX","sameAs":"https://www.goodreads.com/book/show/265886431-when-love-meets-duty"},
-{"@type":"Book","name":"Goodbye Canvas","isbn":"9798157588540","bookFormat":"https://schema.org/Paperback","author":{"@id":"https://haydar-e-karrar.github.io/#author"},"genre":["Military thriller","Contemporary fiction"],"inLanguage":"en","image":"https://haydar-e-karrar.github.io/assets/img/goodbye-canvas-front.jpg","description":"He sent one photograph. A military thriller and a love story set in Pakistan in 2026.","url":"https://haydar-e-karrar.github.io/#book-2"}
+{"@type":"Book","name":"Goodbye Canvas","isbn":"9798157588540","bookFormat":"https://schema.org/Paperback","author":{"@id":"https://haydar-e-karrar.github.io/#author"},"genre":["Military thriller","Contemporary fiction"],"inLanguage":"en","image":"https://haydar-e-karrar.github.io/assets/img/goodbye-canvas-front.jpg","description":"He sent one photograph. A military thriller and a love story set in Pakistan in 2026.","url":"https://www.amazon.com/dp/B0HXZLH52C","sameAs":"https://www.goodreads.com/book/show/270886144-goodbye-canvas"}
 ]}
 </script>
 </head>
@@ -51,9 +51,11 @@
 <!-- NAV -->
 <header class="nav">
   <a href="#top" class="logo" aria-label="Home"><span>H</span><b>E</b><span>K</span></a>
-  <nav class="links">
+  <button id="navBtn" class="navbtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <nav class="links" id="navLinks" aria-label="Main">
     <a href="#dossier">Dossier</a>
-    <a href="#book">Books</a>
+    <a href="#book" id="navBooks">Books</a>
+    <a href="#trailer">Trailer</a>
     <a href="#vault">Vault</a>
     <a href="#shell">Terminal</a>
     <a href="#contact">Contact</a>
@@ -74,10 +76,18 @@
     <h1 id="heroName" class="glitch" data-text="HAYDAR E KARRAR">HAYDAR E KARRAR</h1>
     <p class="typed"><span id="typed"></span><i class="caret"></i></p>
     <p id="subline" class="subline"></p>
-    <div class="cta">
-      <a href="#book" class="btn gold">Open the file</a>
-      <a id="heroBuy" href="#book" class="btn ghost" rel="noopener noreferrer" target="_blank">Buy on Amazon</a>
-      <a id="heroHoc" href="#book" class="btn ghost" rel="noopener noreferrer" target="_blank">Buy on HOC</a>
+    <div class="now">
+      <a id="heroLink" class="now-cover" href="#book"><img id="heroCover" alt="" width="750" height="1200"></a>
+      <div class="now-text">
+        <p class="now-tag">Out now</p>
+        <p class="now-title" id="heroTitle"></p>
+        <p class="now-hook" id="heroHook"></p>
+      </div>
+      <div class="cta">
+        <a id="heroBuy" href="#book" class="btn gold" rel="noopener noreferrer" target="_blank">Buy on Amazon</a>
+        <a id="heroHoc" href="#book" class="btn ghost" rel="noopener noreferrer" target="_blank">Buy on HOC</a>
+        <a id="heroOpen" href="#book" class="btn ghost">Open the file</a>
+      </div>
     </div>
   </div>
 </section>
@@ -150,7 +160,7 @@
 <section id="trailer" class="band trailer reveal">
   <div class="wrap tgrid">
     <div class="tframe">
-      <video id="tVid" playsinline preload="none" controls controlslist="nodownload" disablepictureinpicture poster="assets/video/trailer.jpg" src="assets/video/trailer.mp4"></video>
+      <video id="tVid" aria-label="Trailer for When Love Meets Duty" playsinline preload="none" controls controlslist="nodownload" disablepictureinpicture poster="assets/video/trailer.jpg" src="assets/video/trailer.mp4"></video>
     </div>
     <div class="tinfo">
       <p class="label">&gt; play intercept_0207.mp4</p>
@@ -177,6 +187,7 @@
     <p class="label">&gt; ssh guest@karrar</p>
     <h2>Secure Shell</h2>
     <p class="lede">You found the back door. Type <b>help</b> to see what it does.</p>
+    <div class="deck">
     <div class="term" id="term">
       <div class="tbar"><i></i><i></i><i></i><span>guest@karrar: ~</span></div>
       <div class="tout" id="tout" aria-live="polite"></div>
@@ -184,6 +195,8 @@
         <label for="tin">guest@karrar:~$</label>
         <input id="tin" type="text" spellcheck="false" autocapitalize="off" maxlength="60" enterkeyhint="go">
       </form>
+    </div>
+    <div class="quick" id="quick" role="group" aria-label="Quick commands"><p class="quick-t">&gt; tap to run</p></div>
     </div>
   </div>
 </section>
@@ -194,7 +207,10 @@
     <p class="label">&gt; open --secure-line</p>
     <h2>Make Contact</h2>
     <p class="lede">Readers, press and publishers. One line in.</p>
+    <h3 class="lh">Get in touch</h3>
     <div id="lines" class="lines"></div>
+    <h3 class="lh">Get the books</h3>
+    <div id="stores" class="lines"></div>
   </div>
 </section>
 
