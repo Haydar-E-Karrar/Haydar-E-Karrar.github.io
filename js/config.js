@@ -28,7 +28,7 @@ window.SITE = {
   /* ---------- BOOK ON THE FIRST SCREEN ----------
      Which published book shows at the very top, next to the buy buttons.
      1 = first book in the list below, 2 = second book and so on. */
-  heroBook: 1,
+  heroBook: 2,
 
   /* ---------- PUBLISHED BOOKS ----------
      Every book here gets its own 3D section. Add more books below
