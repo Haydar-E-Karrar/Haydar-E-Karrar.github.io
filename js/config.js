@@ -25,10 +25,11 @@ window.SITE = {
   ],
   skills: ["Mixed Martial Arts", "Firearms Trained", "Ethical Hacking", "OSINT", "Debate", "Poetry", "Certified Fitness Trainer"],
 
-  /* ---------- BOOK ON THE FIRST SCREEN ----------
-     Which published book shows at the very top, next to the buy buttons.
-     1 = first book in the list below, 2 = second book and so on. */
-  heroBook: 2,
+  /* ---------- LATEST RELEASE ----------
+     Which published book comes right after the first screen.
+     1 = first book in the list below, 2 = second book and so on.
+     The other books follow it in the order of the list. */
+  latestBook: 2,
 
   /* ---------- PUBLISHED BOOKS ----------
      Every book here gets its own 3D section. Add more books below

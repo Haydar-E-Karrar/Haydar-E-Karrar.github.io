@@ -49,16 +49,6 @@
   var nameUp = (S.name || "").toUpperCase();
   $("heroName").textContent = nameUp; $("heroName").setAttribute("data-text", nameUp);
   $("subline").textContent = S.subline || "";
-  /* the book shown on the first screen */
-  (function () {
-    var n = Math.max(1, S.heroBook | 0), hero = (S.books || [])[n - 1]; if (!hero) { n = 1; hero = B; }
-    var K = hero.links || {}, to = n > 1 ? "#book-" + n : "#book";
-    $("heroCover").src = hero.front || ""; $("heroCover").alt = (hero.title || "") + " front cover";
-    $("heroTitle").textContent = hero.title || ""; $("heroHook").textContent = hero.hook || hero.tagline || "";
-    $("heroLink").href = to; $("heroOpen").href = to;
-    if (safeUrl(K.amazon)) $("heroBuy").href = K.amazon; else $("heroBuy").remove();
-    if (safeUrl(K.hoc)) $("heroHoc").href = K.hoc; else $("heroHoc").remove();
-  })();
   $("year").textContent = new Date().getFullYear();
 
   /* dossier */
@@ -90,6 +80,16 @@
       fillBook(bk, root, refs);
       views.push({ book: bk, root: root, refs: refs });
     });
+    if (!views.length) return;
+    /* the latest release goes straight under the first screen, the rest follow */
+    var at = Math.max(0, views.findIndex(function (v) { return v.book === (S.books || [])[(S.latestBook | 0) - 1]; }));
+    var top = views.splice(at, 1)[0]; views.unshift(top);
+    if (top.root !== first) first.parentNode.insertBefore(top.root, first);
+    top.root.classList.add("latest");
+    var strip = h("a", "strip"); strip.href = "#" + top.root.id;
+    strip.appendChild(h("b", "", "Latest release")); strip.appendChild(h("span", "", top.book.title)); strip.appendChild(h("i", "", "↓"));
+    top.root.insertBefore(strip, top.root.firstChild);
+    $("heroTitle").textContent = top.book.title; $("heroOpen").href = "#" + top.root.id;
   })();
   function fillBook(bk, root, r) {
     var K = bk.links || {};
@@ -201,8 +201,8 @@
   });
   if (safeUrl(C.goodreads)) { var g = lineEl("a", ICONS.book, "Goodreads", "Follow the author"); g.href = C.goodreads; g.target = "_blank"; g.rel = "noopener noreferrer"; lines.appendChild(g); }
   /* one card for every book in every shop that sells it */
-  (S.books || []).forEach(function (bk) {
-    var K = bk.links || {};
+  views.forEach(function (v) {
+    var bk = v.book, K = bk.links || {};
     [["amazon", "Amazon"], ["hoc", "HOC, Pakistan"], ["daastan", "Daastan, Pakistan"]].forEach(function (s) {
       var u = safeUrl(K[s[0]]); if (!u) return;
       var a = lineEl("a", ICONS.cart, s[1], bk.title); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";

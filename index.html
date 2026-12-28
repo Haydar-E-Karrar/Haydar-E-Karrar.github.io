@@ -53,10 +53,10 @@
   <a href="#top" class="logo" aria-label="Home"><span>H</span><b>E</b><span>K</span></a>
   <button id="navBtn" class="navbtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
   <nav class="links" id="navLinks" aria-label="Main">
-    <a href="#dossier">Dossier</a>
     <a href="#book" id="navBooks">Books</a>
     <a href="#trailer">Trailer</a>
     <a href="#vault">Vault</a>
+    <a href="#dossier">Author</a>
     <a href="#shell">Terminal</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -76,44 +76,7 @@
     <h1 id="heroName" class="glitch" data-text="HAYDAR E KARRAR">HAYDAR E KARRAR</h1>
     <p class="typed"><span id="typed"></span><i class="caret"></i></p>
     <p id="subline" class="subline"></p>
-    <div class="now">
-      <a id="heroLink" class="now-cover" href="#book"><img id="heroCover" alt="" width="750" height="1200"></a>
-      <div class="now-text">
-        <p class="now-tag">Latest release</p>
-        <p class="now-title" id="heroTitle"></p>
-        <p class="now-hook" id="heroHook"></p>
-      </div>
-      <div class="cta">
-        <a id="heroBuy" href="#book" class="btn gold" rel="noopener noreferrer" target="_blank">Buy on Amazon</a>
-        <a id="heroHoc" href="#book" class="btn ghost" rel="noopener noreferrer" target="_blank">Buy on HOC</a>
-        <a id="heroOpen" href="#book" class="btn ghost">Open the file</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DOSSIER -->
-<section id="dossier" class="band dossier reveal">
-  <div class="wrap dgrid">
-    <figure class="mug">
-      <img id="photo" alt="Haydar E Karrar" loading="lazy" width="720" height="1280">
-      <span class="beam" aria-hidden="true"></span>
-      <span class="corners" aria-hidden="true"></span>
-      <figcaption>SUBJECT 01 // FACE NOT ON RECORD</figcaption>
-    </figure>
-    <div class="file">
-      <div class="stamp" aria-hidden="true">CLASSIFIED</div>
-      <p class="label">&gt; cat dossier.txt</p>
-      <h2>The Author</h2>
-      <dl class="facts">
-        <div><dt>Name</dt><dd id="fName"></dd></div>
-        <div><dt>Origin</dt><dd id="fOrigin"></dd></div>
-        <div><dt>Status</dt><dd><span class="dot"></span>Active</dd></div>
-        <div><dt>Last seen</dt><dd><span class="redact" data-r="████████████">Somewhere between the page and the field</span></dd></div>
-      </dl>
-      <div id="bio" class="bio"></div>
-      <ul id="skills" class="skills"></ul>
-    </div>
+    <div class="cta"><a id="heroOpen" href="#book" class="btn gold">Latest release: <b id="heroTitle"></b></a></div>
   </div>
 </section>
 
@@ -178,6 +141,31 @@
     <h2>The Vault</h2>
     <p class="lede">Files still sealed. Access opens on release.</p>
     <div id="vaultGrid" class="vgrid"></div>
+  </div>
+</section>
+
+<!-- DOSSIER -->
+<section id="dossier" class="band dossier reveal">
+  <div class="wrap dgrid">
+    <figure class="mug">
+      <img id="photo" alt="Haydar E Karrar" loading="lazy" width="720" height="1280">
+      <span class="beam" aria-hidden="true"></span>
+      <span class="corners" aria-hidden="true"></span>
+      <figcaption>SUBJECT 01 // FACE NOT ON RECORD</figcaption>
+    </figure>
+    <div class="file">
+      <div class="stamp" aria-hidden="true">CLASSIFIED</div>
+      <p class="label">&gt; cat dossier.txt</p>
+      <h2>The Author</h2>
+      <dl class="facts">
+        <div><dt>Name</dt><dd id="fName"></dd></div>
+        <div><dt>Origin</dt><dd id="fOrigin"></dd></div>
+        <div><dt>Status</dt><dd><span class="dot"></span>Active</dd></div>
+        <div><dt>Last seen</dt><dd><span class="redact" data-r="████████████">Somewhere between the page and the field</span></dd></div>
+      </dl>
+      <div id="bio" class="bio"></div>
+      <ul id="skills" class="skills"></ul>
+    </div>
   </div>
 </section>
 
