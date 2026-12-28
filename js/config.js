@@ -63,7 +63,7 @@ window.SITE = {
       kicker: "A military thriller and a love story",
       tagline: "Some portraits get finished. Some love stories don't.",
       genre: "Fiction · Military thriller",
-      isbn: "",                /* paste the ISBN here */
+      isbn: "979-8157588540",
       front: "assets/img/goodbye-canvas-front.jpg",
       back: "assets/img/goodbye-canvas-back.jpg",
       spineColor: "#050505",
@@ -82,7 +82,7 @@ window.SITE = {
       excerpt: ["“Why didn't you answer?”", "“I didn't know what to say.”", "“You could have said yes.”"],
       sample: "",
       links: {
-        amazon: "https://www.amazon.com/s?k=Goodbye+Canvas+Haydar+E+Karrar",   /* replace with the book's own Amazon link */
+        amazon: "https://www.amazon.com/s?k=9798157588540",   /* replace with the book's own Amazon link */
         goodreads: "",
         hoc: "",
         daastan: ""
