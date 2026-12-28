@@ -27,7 +27,7 @@ window.SITE = {
   skills: ["Mixed Martial Arts", "Firearms Trained", "Ethical Hacking", "OSINT", "Debate", "Poetry", "Certified Fitness Trainer"],
 
   /* ---------- PUBLISHED BOOKS ----------
-     The FIRST book is the big 3D feature. Add more books below it
+     Every book here gets its own 3D section. Add more books below
      by copying one { ... } block. */
   books: [
     {
@@ -57,6 +57,36 @@ window.SITE = {
         hoc: "https://hocpublications.com/book/when-love-meets-duty-by-haydar-e-karrar/",   /* HOC Publications, Pakistan */
         daastan: ""            /* paste Daastan link here when it's live */
       }
+    },
+    {
+      title: "Goodbye Canvas",
+      kicker: "A military thriller and a love story",
+      tagline: "Some portraits get finished. Some love stories don't.",
+      genre: "Fiction · Military thriller",
+      isbn: "",                /* paste the ISBN here */
+      front: "assets/img/goodbye-canvas-front.jpg",
+      back: "assets/img/goodbye-canvas-back.jpg",
+      spineColor: "#050505",
+      hook: "She painted his face before she ever heard his voice.",
+      time: "0114",            /* the INTERCEPT number above the quote */
+      blurb: [
+        "He sent one photograph.",
+        "It's 1:14 a.m. in Bahria Town, Islamabad when the order lands on Zimal Mustafa's phone. An Army captain wants his portrait painted in uniform. He pays in full and gives her one instruction. Don't post it.",
+        "She paints it. He goes quiet.",
+        "Two months later Captain Unaiz Kayani walks into an Islamabad exhibition and stops at a sketch with no name card. He knows it's hers from the signature in the corner.",
+        "He's cold, moody and hard to talk to. He calls every night from Kashmir anyway. Zimal knows he was Special Forces. She doesn't know what he does now or why his phone can go dead for days.",
+        "Ten days of leave change everything. Then a burst of fire from across the river almost ends it.",
+        "He survives. There are Friday drives from Nowshera, a swan boat stuck in the reeds at Lake View and a promise to send his mother to her door."
+      ],
+      closer: "Then his orders come for Waziristan.",
+      excerpt: ["“Why didn't you answer?”", "“I didn't know what to say.”", "“You could have said yes.”"],
+      sample: "",
+      links: {
+        amazon: "https://www.amazon.com/s?k=Goodbye+Canvas+Haydar+E+Karrar",   /* replace with the book's own Amazon link */
+        goodreads: "",
+        hoc: "",
+        daastan: ""
+      }
     }
   ],
 
@@ -67,8 +97,7 @@ window.SITE = {
   upcoming: [
     { title: "Mubarizun", note: "Martial doctrine", status: "Release pending", cover: "" },
     { title: "The Orphan Who Adopted the World", note: "Biography of the Prophet ﷺ", status: "Release pending", cover: "" },
-    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", cover: "" },
-    { title: "Goodbye Canvas", note: "Novel", status: "Release pending", cover: "assets/img/goodbye-canvas-front.jpg" }
+    { title: "Straight Out of a Novel", note: "Charisma, taken from the field", status: "Release pending", cover: "" }
   ],
 
   /* ---------- CONTACT ----------

@@ -63,37 +63,53 @@
   (S.bio || []).forEach(function (p) { $("bio").appendChild(h("p", "", p)); });
   (S.skills || []).forEach(function (s) { $("skills").appendChild(h("li", "", s)); });
 
-  /* featured book */
-  if (B.title) {
-    $("bFront").src = B.front || ""; $("bFront").alt = B.title + " front cover";
-    $("bBack").src = B.back || ""; $("bBack").alt = B.title + " back cover";
-    $("bSpine").textContent = (B.title + "  ·  " + (S.name || "")).toUpperCase();
-    if (B.spineColor) document.querySelector(".spine").style.backgroundColor = B.spineColor;
-    $("bKicker").textContent = "> " + (B.kicker || "").toLowerCase();
-    $("bTitle").textContent = B.title;
-    $("bHook").textContent = B.hook || B.tagline || "";
-    (B.blurb || []).forEach(function (p, i) {
-      var el = h("p", "", p);
-      if (/didn't\.$/.test(p) || (i === 0 && /^\d/.test(p))) el.className = "turnline";
-      $("bBlurb").appendChild(el);
+  /* published books: the first fills the section in index.html, every
+     other book gets its own copy of that section further down the page */
+  var views = [];
+  (function () {
+    var first = $("book"), after = $("trailer") || first;
+    (S.books || []).forEach(function (bk, n) {
+      if (!bk.title) return;
+      var root = first;
+      if (n > 0) {
+        root = views.blank.cloneNode(true);
+        root.id = "book-" + (n + 1);
+        var sh = root.querySelector("#shelf"); if (sh) sh.remove();
+        after.parentNode.insertBefore(root, after.nextSibling); after = root;
+      } else { views.blank = first.cloneNode(true); }
+      var q = function (id) { return root.querySelector('[data-id="' + id + '"]') || root.querySelector("#" + id); };
+      var refs = {};
+      ["bFront", "bBack", "bSpine", "bKicker", "bTitle", "bHook", "bBlurb", "bCloser", "bBuy", "bMeta", "excerpt", "book3d", "bookWrap"].forEach(function (id) {
+        refs[id] = q(id); if (n > 0) refs[id].removeAttribute("id");
+      });
+      fillBook(bk, root, refs);
+      views.push({ book: bk, root: root, refs: refs });
     });
-    $("bCloser").textContent = B.closer || "";
-    var buy = $("bBuy");
-    if (/^[a-z0-9-]+\.html$/i.test(B.sample || "")) { var rd = h("a", "btn readbtn", "Decrypt chapters one & two"); rd.href = B.sample; buy.appendChild(rd); }
-    if (safeUrl(L.amazon)) buy.appendChild(extLink(L.amazon, "btn gold", "Buy on Amazon"));
-    if (safeUrl(L.hoc)) buy.appendChild(extLink(L.hoc, "btn ghost", "Buy in Pakistan (HOC)"));
-    if (safeUrl(L.daastan)) buy.appendChild(extLink(L.daastan, "btn ghost", "Order on Daastan"));
-    if (safeUrl(L.goodreads)) buy.appendChild(extLink(L.goodreads, "btn ghost", "Goodreads"));
-    $("bMeta").textContent = [B.genre, B.isbn ? "ISBN " + B.isbn : ""].filter(Boolean).join("   //   ");
+  })();
+  function fillBook(bk, root, r) {
+    var K = bk.links || {};
+    r.bFront.src = bk.front || ""; r.bFront.alt = bk.title + " front cover";
+    r.bBack.src = bk.back || ""; r.bBack.alt = bk.title + " back cover";
+    r.bSpine.textContent = (bk.title + "  ·  " + (S.name || "")).toUpperCase();
+    if (bk.spineColor) root.querySelector(".spine").style.backgroundColor = bk.spineColor;
+    r.bKicker.textContent = "> " + (bk.kicker || "").toLowerCase();
+    r.bTitle.textContent = bk.title;
+    r.bHook.textContent = bk.hook || bk.tagline || "";
+    if (bk.time) root.querySelector(".itop span").textContent = "INTERCEPT " + bk.time;
+    (bk.blurb || []).forEach(function (p, i) {
+      var el = h("p", "", p);
+      if (/didn't\.$/.test(p) || (i === 0 && (/^\d/.test(p) || p.length < 40))) el.className = "turnline";
+      r.bBlurb.appendChild(el);
+    });
+    r.bCloser.textContent = bk.closer || "";
+    var buy = r.bBuy;
+    if (/^[a-z0-9-]+\.html$/i.test(bk.sample || "")) { var rd = h("a", "btn readbtn", "Decrypt chapters one & two"); rd.href = bk.sample; buy.appendChild(rd); }
+    if (safeUrl(K.amazon)) buy.appendChild(extLink(K.amazon, "btn gold", /\/s\?/.test(K.amazon) ? "Find it on Amazon" : "Buy on Amazon"));
+    if (safeUrl(K.hoc)) buy.appendChild(extLink(K.hoc, "btn ghost", "Buy in Pakistan (HOC)"));
+    if (safeUrl(K.daastan)) buy.appendChild(extLink(K.daastan, "btn ghost", "Order on Daastan"));
+    if (safeUrl(K.goodreads)) buy.appendChild(extLink(K.goodreads, "btn ghost", "Goodreads"));
+    r.bMeta.textContent = [bk.genre, bk.isbn ? "ISBN " + bk.isbn : ""].filter(Boolean).join("   //   ");
   }
-  /* extra published books (2nd onward) */
-  (S.books || []).slice(1).forEach(function (bk) {
-    var url = safeUrl((bk.links || {}).amazon) || safeUrl((bk.links || {}).goodreads);
-    var a = url ? extLink(url, "", "") : h("div");
-    if (bk.front) { var im = h("img"); im.src = bk.front; im.alt = bk.title; im.loading = "lazy"; a.appendChild(im); }
-    a.appendChild(h("span", "", bk.title));
-    $("shelf").appendChild(a);
-  });
 
   /* vault */
   (S.upcoming || []).forEach(function (u, i) {
@@ -300,12 +316,12 @@
   })();
 
   /* ================= 3D BOOK ================= */
-  (function book() {
-    var bk = $("book3d"), wrap = $("bookWrap"); if (!bk) return;
+  views.forEach(function (v) {
+    var bk = v.refs.book3d, wrap = v.refs.bookWrap; if (!bk) return;
     bk.classList.add("drag");
     var ry = -28, rx = 4, target = -28, drag = false, sx = 0, start = 0, lastUse = 0, t0 = performance.now();
     var stops = { front: -24, spine: 70, back: 180 };
-    var btns = document.querySelectorAll("[data-turn]");
+    var btns = v.root.querySelectorAll("[data-turn]");
     function mark(k) { btns.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-turn") === k); }); }
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
@@ -326,13 +342,12 @@
       bk.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
       requestAnimationFrame(loop);
     })(performance.now());
-  })();
+  });
 
   /* ================= REVEAL + EXCERPT ================= */
-  var exDone = false;
-  function typeExcerpt() {
-    if (exDone) return; exDone = true;
-    var lines = B.excerpt || [], el = $("excerpt"), full = lines.join("\n"), i = 0;
+  function typeExcerpt(v) {
+    if (v.typed) return; v.typed = true;
+    var lines = v.book.excerpt || [], el = v.refs.excerpt, full = lines.join("\n"), i = 0;
     if (reduce) { el.textContent = full; return; }
     (function t() { if (i <= full.length) { el.textContent = full.slice(0, i++); setTimeout(t, 38); } })();
   }
@@ -340,11 +355,11 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); if (e.target.id === "book") typeExcerpt(); io.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add("in"); views.forEach(function (v) { if (v.root === e.target) typeExcerpt(v); }); io.unobserve(e.target); }
       });
     }, { threshold: 0.12 });
     rv.forEach(function (el) { io.observe(el); });
-  } else { rv.forEach(function (el) { el.classList.add("in"); }); typeExcerpt(); }
+  } else { rv.forEach(function (el) { el.classList.add("in"); }); views.forEach(typeExcerpt); }
 
   /* ================= TERMINAL ================= */
   (function shell() {
@@ -352,15 +367,20 @@
     function print(text, cls) { out.appendChild(h("div", cls || "", text)); out.scrollTop = out.scrollHeight; }
     var up = (S.upcoming || []).map(function (u) { return "  [sealed] " + u.title; }).join("\n");
     var cmds = {
-      help: function () { print("commands:\n  whoami     who runs this node\n  book       the current release\n  buy        where to get it\n  vault      upcoming files\n  skills     verified capabilities\n  contact    open a line\n  date       local time at node\n  clear      wipe the screen", "g"); },
+      help: function () { print("commands:\n  whoami     who runs this node\n  book       the published novels\n  buy        where to get it\n  vault      upcoming files\n  skills     verified capabilities\n  contact    open a line\n  date       local time at node\n  clear      wipe the screen", "g"); },
       whoami: function () { print((S.bio || []).join(" ")); },
-      book: function () { print(B.title + "\n" + (B.tagline || "") + "\n\n" + (B.blurb || [])[0], "g"); },
-      buy: function () { print("Amazon:    " + (L.amazon || "n/a") + (L.hoc ? "\nPakistan:  " + L.hoc : "") + (L.daastan ? "\nDaastan:   " + L.daastan : "") + "\nGoodreads: " + (L.goodreads || "n/a")); },
+      book: function () { print(views.map(function (v) { return v.book.title + "\n" + (v.book.tagline || "") + "\n\n" + (v.book.blurb || [])[0]; }).join("\n\n---\n\n"), "g"); },
+      buy: function () {
+        print(views.map(function (v) {
+          var K = v.book.links || {};
+          return v.book.title + (K.amazon ? "\nAmazon:    " + K.amazon : "") + (K.hoc ? "\nPakistan:  " + K.hoc : "") + (K.daastan ? "\nDaastan:   " + K.daastan : "") + (K.goodreads ? "\nGoodreads: " + K.goodreads : "");
+        }).join("\n\n"));
+      },
       vault: function () { print(up || "  vault empty"); print("access denied. release pending.", "r"); },
       skills: function () { print((S.skills || []).map(function (s) { return "  ✓ " + s; }).join("\n")); },
       contact: function () { location.hash = "contact"; print("routing you to a secure line..."); },
       date: function () { print($("clock").textContent); },
-      ls: function () { print("dossier.txt  when_love_meets_duty.epub  vault/  secrets.txt"); },
+      ls: function () { print("dossier.txt  when_love_meets_duty.epub  goodbye_canvas.epub  vault/  secrets.txt"); },
       cat: function (a) {
         if (a === "secrets.txt") print("permission denied. nice try though.", "r");
         else if (a === "dossier.txt") { location.hash = "dossier"; print("opening dossier..."); }

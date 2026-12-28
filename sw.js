@@ -5,14 +5,14 @@
    the app automatically. Saved copies are only used when offline.
    If you ever want to force every installed app to start fresh,
    change the number in VERSION below. */
-var VERSION = "hek-v4";
+var VERSION = "hek-v5";
 var CORE = [
   "/", "/index.html", "/read.html", "/404.html",
   "/css/style.css", "/js/config.js", "/js/main.js", "/js/read.js", "/js/app.js",
   "/manifest.webmanifest", "/assets/img/favicon.svg",
   "/assets/img/icon-192.png", "/assets/img/author.jpg",
   "/assets/img/wlmd-front.jpg", "/assets/img/wlmd-back.jpg",
-  "/assets/img/goodbye-canvas-front.jpg"
+  "/assets/img/goodbye-canvas-front.jpg", "/assets/img/goodbye-canvas-back.jpg"
 ];
 
 self.addEventListener("install", function (e) {

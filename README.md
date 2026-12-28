@@ -21,7 +21,7 @@ Open `js/config.js` on GitHub, tap the pencil icon, edit, then **Commit changes*
 - **Add email or socials:** fill the `contact` section. Empty ones stay hidden
 - **Daastan link:** paste it in `daastan: ""`
 - **New cover for an upcoming book:** upload the image into `assets/img`, then add `cover: "assets/img/name.jpg",` to that book in `upcoming`
-- **Book released:** move it from `upcoming` up into `books` (copy the When Love Meets Duty block as a template). The first book in `books` is the big 3D one
+- **Book released:** move it from `upcoming` up into `books` (copy the When Love Meets Duty block as a template). Every book in `books` gets its own 3D section
 - **Turn off the intro or code rain:** set `bootSequence` or `codeRain` to `false`
 
 ## Custom domain later
