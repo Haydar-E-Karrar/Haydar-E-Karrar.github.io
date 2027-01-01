@@ -112,7 +112,7 @@
     if (/^[a-z0-9-]+\.html$/i.test(bk.sample || "")) { var rd = h("a", "btn readbtn", "Decrypt chapters one & two"); rd.href = bk.sample; buy.appendChild(rd); }
     if (safeUrl(K.amazon)) buy.appendChild(extLink(K.amazon, "btn gold", /\/s\?/.test(K.amazon) ? "Find it on Amazon" : "Buy on Amazon"));
     if (safeUrl(K.hoc)) buy.appendChild(extLink(K.hoc, "btn ghost", "Buy in Pakistan (HOC)"));
-    if (safeUrl(K.daastan)) buy.appendChild(extLink(K.daastan, "btn ghost", "Order on Daastan"));
+    if (safeUrl(K.daastan)) buy.appendChild(extLink(K.daastan, "btn ghost", "Ebook on Daastan"));
     if (safeUrl(K.goodreads)) buy.appendChild(extLink(K.goodreads, "btn ghost", "Goodreads"));
     r.bMeta.textContent = [bk.genre, bk.isbn ? "ISBN " + bk.isbn : ""].filter(Boolean).join("   //   ");
   }
@@ -203,7 +203,7 @@
   /* one card for every book in every shop that sells it */
   views.forEach(function (v) {
     var bk = v.book, K = bk.links || {};
-    [["amazon", "Amazon"], ["hoc", "HOC, Pakistan"], ["daastan", "Daastan, Pakistan"]].forEach(function (s) {
+    [["amazon", "Amazon"], ["hoc", "HOC, Pakistan"], ["daastan", "Daastan ebook"]].forEach(function (s) {
       var u = safeUrl(K[s[0]]); if (!u) return;
       var a = lineEl("a", ICONS.cart, s[1], bk.title); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer";
       $("stores").appendChild(a);

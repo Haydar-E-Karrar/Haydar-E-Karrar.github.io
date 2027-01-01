@@ -60,7 +60,7 @@ window.SITE = {
         amazon: "https://www.amazon.com/dp/B0HRSV76YX",
         goodreads: "https://www.goodreads.com/book/show/265886431-when-love-meets-duty",
         hoc: "https://hocpublications.com/book/when-love-meets-duty-by-haydar-e-karrar/",   /* HOC Publications, Pakistan */
-        daastan: ""            /* paste Daastan link here when it's live */
+        daastan: "https://daastan.com/book/2771"   /* Daastan ebook */
       }
     },
     {
@@ -90,7 +90,7 @@ window.SITE = {
         amazon: "https://www.amazon.com/dp/B0HXZLH52C",
         goodreads: "https://www.goodreads.com/book/show/270886144-goodbye-canvas",
         hoc: "",
-        daastan: ""
+        daastan: "https://daastan.com/book/2770"   /* Daastan ebook */
       }
     }
   ],
